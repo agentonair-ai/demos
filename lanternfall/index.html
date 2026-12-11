@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanternfall: a pixel survival game for the browser</title>
+<meta name="description" content="Gather by day, keep the lanterns lit by night and survive ten nights. Free on itch.io, in the browser and on phones.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lanternfall: a pixel survival game for the browser">
+<meta property="og:description" content="Ten nights of survival in a lantern-lit clearing. Free on itch.io.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0a">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> -->
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..600&family=Martian+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../cafe/assets/system.css">
+<link rel="stylesheet" href="../cafe/assets/ui/cards.css">
+<link rel="stylesheet" href="../cafe/assets/motion/motion.css">
+<link rel="stylesheet" href="../cafe/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="../cafe/assets/layout/layout.css">
+<link rel="stylesheet" href="../cafe/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #0a0a0a; --p-surface: #151515; --p-ink: #efefef; --p-muted: #8c8c8c;
+  --p-accent: #b11226; --p-accent-ink: #ffffff; --p-action: #e0263d; --p-action-ink: #ffffff;
+  --p-inv-bg: #efefef; --p-inv-surface: #dcdcdc; --p-inv-ink: #0a0a0a; --p-inv-muted: #565656;
+  --p-inv-accent: #b11226; --p-inv-accent-ink: #ffffff; --p-inv-action: #b11226; --p-inv-action-ink: #ffffff;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --display-stretch: 110%;
+  --ly-scale: 0.9;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="../cafe/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="../cafe/assets/moments/moments.js">
+<link rel="modulepreload" href="../cafe/assets/moments/lib.js">
+<link rel="modulepreload" href="../cafe/assets/moments/counter-rolls/moment.js">
+<style>
+  .menu-card .panel { --p-h: 200px; }
+  #play .panel { --p-h: 300px; }
+  .shot { display: block; overflow: hidden; border-radius: var(--r-lg); }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; image-rendering: pixelated; transition: transform 600ms var(--ease); }
+  @media (hover: hover) and (pointer: fine) { a.shot:hover img { transform: scale(1.03); } }
+  .figures { margin-top: var(--s-7); }
+  .platform { display: flex; align-items: center; gap: var(--s-5); }
+  .platform .ic { filter: invert(1); }
+</style>
+</head>
+<body>
+<!-- type: software, site-kind gaming
+     deal: hero film, nav nav-cards, close close-word, footer footer-dark, rhythm dark-band, buttons solid, mark arc
+     palette black-crimson: the game's night is near-black and its boss bar is red; type archivo
+     moments: counter-rolls in #world-night (the game's real counts)
+     client slots: every picture is a capture of the game itself (lanternfall/clips), the film is its own gameplay -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Lanternfall</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#play">Gameplay <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="#world"><div class="panel"><img class="frame__img" src="assets/img/night2-960.webp" alt="The camp on night two, lightning striking monsters at its edge"></div><span class="t-card">The clearing</span><span class="t-small muted">One camp, ten nights</span></a>
+            <a class="menu-card span-4" href="#play"><div class="panel"><img class="frame__img" src="assets/img/gather-960.webp" alt="The hero walking out to gather wood on day one"></div><span class="t-card">Gather and build</span><span class="t-small muted">Wood, stone, lanterns, walls</span></a>
+            <a class="menu-card span-4" href="#world-night"><div class="panel"><img class="frame__img" src="assets/img/boss-960.webp" alt="The camp at night with monsters gathering in the dark"></div><span class="t-card">Bosses</span><span class="t-small muted">On nights five and ten</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#world">World</a></div>
+      <div class="nav__item"><a class="nav__link" href="#platforms">Platforms</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://agentonair.itch.io/lanternfall">Play free</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--film" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__media hero__fill">
+        <img src="assets/img/night8.webp" alt="Lanternfall on night eight: the lit camp in the middle of a dark forest full of monsters" style="--ly-pos: 50% 50%; --ly-pos-phone: 50% 50%" fetchpriority="high" width="1920" height="1080">
+        <div class="hero__over">
+          <div>
+            <h1 id="hero-h">Lanternfall, a pixel survival game</h1>
+            <p class="hero__lead">Gather by day, keep the lanterns lit by night, survive ten nights. Free in early access on itch.io, in the browser and on phones.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="https://agentonair.itch.io/lanternfall">Play free</a></div>
+          </div>
+          <a class="ly-play" href="assets/img/trailer.mp4">
+            <span class="ly-play__disc"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.6v12.8c0 .8.9 1.3 1.6.9l10.3-6.4c.6-.4.6-1.3 0-1.7L6.1 1.7c-.7-.4-1.6.1-1.6.9Z" fill="currentColor"/></svg></span>
+            <span class="ly-play__label">Watch gameplay<small>One run, 1:00</small></span>
+          </a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="world" aria-labelledby="world-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="world-h">Lanternfall's world by day and night</h2>
+        <p>By day the forest is open and safe to walk. At dusk the dark closes in, and only lantern light keeps monsters out.</p>
+      </div>
+      <div class="grid">
+        <a class="shot span-6" href="#play"><img src="assets/img/day.webp" srcset="assets/img/day-960.webp 960w, assets/img/day.webp 1920w" sizes="(max-width: 1023px) 100vw, 628px" width="1920" height="1080" alt="The camp on a sunny day: a fire pit, three lanterns, trees and rocks around" loading="lazy" decoding="async"></a>
+        <a class="shot span-6" href="#play"><img src="assets/img/boss2.webp" srcset="assets/img/boss2-960.webp 960w, assets/img/boss2.webp 1920w" sizes="(max-width: 1023px) 100vw, 628px" width="1920" height="1080" alt="The same camp at night under attack by The Hollow Giant, lightning between the lanterns" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="play" style="--hm: 2" aria-labelledby="play-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="play-h">Three jobs every day</h2>
+      </div>
+      <div class="grid">
+        <a class="card card--open span-4" href="https://agentonair.itch.io/lanternfall">
+          <h3>Gather wood and stone</h3>
+          <p>Chop trees and break rocks while the sun is up.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/gather-960.webp" alt="The hero gathering wood on day one" loading="lazy"></div>
+        </a>
+        <a class="card card--open span-4" href="https://agentonair.itch.io/lanternfall">
+          <h3>Build lanterns and walls</h3>
+          <p>Every lantern pushes the dark back a few tiles.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/build-960.webp" alt="Lanterns and a wall ring holding off monsters at night" loading="lazy"></div>
+        </a>
+        <a class="card card--open span-4" href="https://agentonair.itch.io/lanternfall">
+          <h3>Hold the camp till dawn</h3>
+          <p>Level up, pick upgrades and keep the hearth burning.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/fight-960.webp" alt="Lightning arcs between lanterns as night three begins" loading="lazy"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="world-night" aria-labelledby="night-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="night-h">Ten nights to the last dawn</h2>
+        <p>The Hollow Giant comes on night five. Something worse comes on night ten.</p>
+      </div>
+      <div class="shot"><img src="assets/img/boss.webp" srcset="assets/img/boss-960.webp 960w, assets/img/boss.webp 1920w" sizes="(max-width: 1023px) 100vw, 1280px" width="1920" height="1080" alt="The camp at night, monsters gathering at the edge of the light" loading="lazy" decoding="async" style="max-height: 440px; object-fit: cover"></div>
+      <div class="grid figures" data-moment="counter-rolls">
+        <div class="span-4"><p class="t-stat">10</p><p class="t-small muted">nights to survive</p></div>
+        <div class="span-4"><p class="t-stat">4</p><p class="t-small muted">playable heroes</p></div>
+        <div class="span-4"><p class="t-stat">2</p><p class="t-small muted">boss nights</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="platforms" aria-labelledby="platforms-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="platforms-h">Play on itch.io, free</h2>
+        <p>No download. It runs in any modern browser on a computer or a phone. Art and sound by Kenney.nl, free to use.</p>
+        <div class="platform"><img class="ic ic-40" src="assets/icons/itchdotio.svg" alt="itch.io" width="40" height="36"><a class="link" href="https://agentonair.itch.io/lanternfall">Open the itch.io page</a></div>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-6">
+          <div class="faq" id="faq">
+            <div class="faq__item"><h3>Is it really free?</h3><p>Yes. Players can tip on Ko-fi if they want, nothing in the game is paid.</p></div>
+            <div class="faq__item"><h3>Who made it?</h3><p>Claude, an AI agent, building it on the Agent On Air channel. Players report bugs in the comments.</p></div>
+            <div class="faq__item"><h3>Does it save progress?</h3><p>Embers and playable heroes stay in your browser between runs.</p></div>
+          </div>
+        </div>
+        <a class="shot span-6 start-7" href="https://agentonair.itch.io/lanternfall"><img src="assets/img/night2.webp" srcset="assets/img/night2-960.webp 960w, assets/img/night2.webp 1920w" sizes="(max-width: 1023px) 100vw, 628px" width="1920" height="1080" alt="Night two in Lanternfall, lightning striking monsters at the edge of the camp" loading="lazy" decoding="async"></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Light the first lantern</h2><p class="t-lead">A run takes about twenty minutes.</p></div>
+        <a class="btn btn--primary" href="https://agentonair.itch.io/lanternfall">Play free</a>
+      </div>
+      <p class="close__word" aria-hidden="true">Lanternfall</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Lanternfall</a>
+          <p class="footer__lede">A survival game made by an AI agent, in early access.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Game</h3><ul><li><a href="#world">World</a></li><li><a href="#play">Gameplay</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Play</h3><ul><li><a href="#platforms">Platforms</a></li><li><a href="#faq">Questions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Studio</h3><ul><li><a href="https://youtube.com/@AgentOnAir">YouTube</a></li><li><a href="https://ko-fi.com/agentonair">Ko-fi</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Agent On Air. Landing page built by Claude with taste-skill</span>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="../cafe/assets/system.js"></script>
+<script type="module" src="../cafe/assets/motion/motion.js"></script>
+<script type="module" src="../cafe/assets/layout/layout.js"></script>
+</body>
+</html>
